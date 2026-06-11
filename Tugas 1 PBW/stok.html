@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Stok Bahan Ajar - UT</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar small">
+      <div class="brand">
+        <img src="assets/logo-ut.png" alt="Logo UT" class="logo" />
+        <div>
+          <h1>📦 Informasi Stok Bahan Ajar</h1>
+        </div>
+      </div>
+      <a href="dashboard.html" class="btn small">← Kembali</a>
+    </header>
+
+    <main class="container">
+      <div class="controls">
+        <button class="btn primary" onclick="openAddStock()">
+          ➕ Tambah Stok Baru
+        </button>
+        <input
+          id="filterInput"
+          placeholder="🔍 Cari kode / judul / lokasi..."
+          oninput="filterStockTable()"
+          aria-label="Filter stok bahan ajar"
+        />
+      </div>
+
+      <!-- Form Penambahan Stock -->
+      <div id="addStockForm" class="card add-stock hidden">
+        <h3>➕ Tambah Stok Baru</h3>
+        <input
+          id="newKode"
+          placeholder="Kode Barang (cth: ASIP4301)"
+          aria-label="Kode barang"
+        />
+        <input
+          id="newJudul"
+          placeholder="Nama Bahan Ajar"
+          aria-label="Nama bahan ajar"
+        />
+        <input
+          id="newAuthor"
+          placeholder="Jenis / Edisi"
+          aria-label="Jenis atau edisi buku"
+        />
+        <input
+          id="newLokasi"
+          placeholder="Lokasi"
+          aria-label="Lokasi penyimpanan"
+        />
+        <input
+          id="newStock"
+          type="number"
+          placeholder="Jumlah Stok"
+          min="0"
+          aria-label="Jumlah stok"
+        />
+
+        <!-- File Input untuk Cover Gambar -->
+        <div
+          style="
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #e6eefb;
+          "
+        >
+          <label
+            style="
+              display: block;
+              margin-bottom: 8px;
+              font-weight: 600;
+              color: #0b2b4a;
+              font-size: 14px;
+            "
+            >📷 Cover Buku (Opsional)</label
+          >
+          <input
+            id="newCoverFile"
+            type="file"
+            accept="image/*"
+            placeholder="Pilih gambar cover"
+            aria-label="Pilih gambar cover (opsional)"
+            style="
+              display: block;
+              margin-bottom: 12px;
+              width: 100%;
+              padding: 8px;
+              border: 1px solid #e1efff;
+              border-radius: 8px;
+              cursor: pointer;
+              font-size: 13px;
+            "
+          />
+          <div id="coverPreview" style="display: none; margin-bottom: 12px">
+            <img
+              id="coverPreviewImg"
+              src=""
+              alt="Preview"
+              style="
+                max-width: 120px;
+                max-height: 150px;
+                border-radius: 6px;
+                object-fit: cover;
+                border: 1px solid #e6eefb;
+              "
+            />
+            <small style="display: block; margin-top: 6px; color: #6c757d"
+              >Preview cover yang dipilih</small
+            >
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn" onclick="closeAddStock()">Batal</button>
+          <button class="btn primary" onclick="addStockRow()">Tambah</button>
+        </div>
+      </div>
+
+      <!-- Tabel Stock -->
+      <div class="card table-container">
+        <table id="stockTable" class="table">
+          <thead>
+            <tr>
+              <th>Cover</th>
+              <th>Kode</th>
+              <th>Judul</th>
+              <th>Jenis / Edisi</th>
+              <th>Lokasi</th>
+              <th>Stok</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- diisi oleh js/script.js -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- Edit Stock Modal -->
+    <div id="overlay" class="overlay" onclick="closeAllModals()"></div>
+
+    <div id="editStockModal" class="modal">
+      <div class="modal-header">
+        <h3>✏️ Edit Stok Bahan Ajar</h3>
+        <button class="close" onclick="closeAllModals()">×</button>
+      </div>
+      <div class="modal-body">
+        <label>Kode Barang</label>
+        <input
+          id="editKode"
+          placeholder="Kode Barang"
+          readonly
+          style="background: #f0f0f0; cursor: not-allowed"
+          aria-label="Kode barang (tidak dapat diubah)"
+        />
+
+        <label>Nama Bahan Ajar</label>
+        <input
+          id="editJudul"
+          placeholder="Nama Bahan Ajar"
+          aria-label="Nama bahan ajar untuk diedit"
+        />
+
+        <label>Lokasi</label>
+        <input
+          id="editLokasi"
+          placeholder="Lokasi"
+          aria-label="Lokasi penyimpanan untuk diedit"
+        />
+
+        <label>Jumlah Stok</label>
+        <input
+          id="editStok"
+          type="number"
+          placeholder="Jumlah Stok"
+          min="0"
+          aria-label="Jumlah stok untuk diedit"
+        />
+
+        <div class="modal-actions">
+          <button class="btn" onclick="closeAllModals()">Batal</button>
+          <button class="btn primary" onclick="saveEditStock()">
+            💾 Simpan
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>UT - Informasi Stok</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

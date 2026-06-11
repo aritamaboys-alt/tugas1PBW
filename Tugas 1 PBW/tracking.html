@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tracking Pengiriman - UT</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="topbar small">
+      <div class="brand">
+        <img src="assets/logo-ut.png" alt="Logo UT" class="logo" />
+        <div>
+          <h1>🚚 Tracking Pengiriman</h1>
+          <p class="sub">Masukkan Nomor Delivery Order</p>
+        </div>
+      </div>
+      <a href="dashboard.html" class="btn small">← Kembali</a>
+    </header>
+
+    <main class="card container">
+      <div class="search-row">
+        <input
+          id="doInput"
+          placeholder="Masukkan Nomor DO (contoh: 2023001234)"
+          aria-label="Masukkan nomor delivery order"
+        />
+        <button class="btn primary" onclick="searchDO()">🔍 Cari</button>
+      </div>
+
+      <div class="example-numbers">
+        <p class="small-text">Contoh nomor DO yang tersedia:</p>
+        <small>2023001234 • 2023005678</small>
+      </div>
+
+      <div id="trackingResult" class="tracking-result">
+        <p class="muted">Hasil akan muncul di sini setelah mencari nomor DO.</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>UT - Sistem Tracking</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
